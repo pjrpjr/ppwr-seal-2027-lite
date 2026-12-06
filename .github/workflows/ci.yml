@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run standalone unit tests (fail on ResourceWarning)
+        run: python3 -W error::ResourceWarning -m unittest test_standalone.py -v
+
+      - name: Smoke test PASS DAkkS food-contact PFAS & Art. 39 DoC export (expect exit 0)
+        run: |
+          python3 ppwr_seal_2027_lite.py \
+            --package examples/ppwr_food_contact_pass.json \
+            --lims-csv examples/lims_pfas_pass.csv \
+            --export-doc /tmp/eu_doc_art39.json \
+            --format json > /tmp/ppwr_pass.json
+          python3 -c 'import json; d=json.load(open("/tmp/ppwr_pass.json")); doc=json.load(open("/tmp/eu_doc_art39.json")); assert d["ppwr_doc_gate_pass"] is True and d["formulation_drift_detected"] is False and doc["art5_chemical_pass"] is True'
+
+      - name: Smoke test FAIL formulation drift substitution (expect fail-closed exit 2)
+        run: |
+          set +e
+          python3 ppwr_seal_2027_lite.py \
+            --package examples/ppwr_fail_formulation_drift.json \
+            --format json > /tmp/ppwr_drift.json
+          rc=$?
+          set -e
+          test "$rc" -eq 2
+          python3 -c 'import json; d=json.load(open("/tmp/ppwr_drift.json")); assert d["ppwr_doc_gate_pass"] is False and d["formulation_drift_detected"] is True and any("FORMULATION_DRIFT_RETEST_REQUIRED" in b for b in d["blockers"])'
+
+      - name: Validate pyproject.toml metadata
+        run: python3 -c 'import sys; txt=open("pyproject.toml",encoding="utf-8").read(); assert "ppwr-seal-2027-lite" in txt; (sys.version_info < (3,11) or __import__("tomllib").loads(txt)["project"]["name"]=="ppwr-seal-2027-lite")'

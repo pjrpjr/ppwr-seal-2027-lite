@@ -1,0 +1,18 @@
+name: LIMS / Accreditation Body Support Request
+description: Request native CSV template support for your ISO/IEC 17025 LIMS export or EA accreditation pattern
+title: "[LIMS Request]: "
+labels: ["enhancement", "lims-template"]
+body:
+  - type: input
+    id: body_name
+    attributes:
+      label: Accreditation Body & LIMS Software
+      placeholder: "e.g., Accredia / LabWare LIMS CSV export"
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Anonymized LIMS CSV Headers & Units
+    validations:
+      required: true

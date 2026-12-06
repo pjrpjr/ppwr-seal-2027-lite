@@ -1,0 +1,125 @@
+{
+  "packaging_sku": "EU-FCM-BOX-240X180",
+  "lot_id": "LOT-DE-2026-W49-08",
+  "lims_job_id": "DAKKS-LIMS-2026-44192",
+  "eu_operator_eori": "DE48291047281",
+  "is_food_contact": true,
+  "is_reusable": false,
+  "packaging_category": "ECOMMERCE",
+  "enforce_art24_void_gate": true,
+  "iso17025_lab": {
+    "accreditation_body": "DAkkS",
+    "iso17025_lab_id": "D-PL-14210-01-00",
+    "lab_name": "Rhein-Main Food Contact Testing GmbH",
+    "test_date": "2026-12-01",
+    "accreditation_valid_until": "2029-11-30",
+    "lab_lims_report_sha256": "6795c6e39e2c7bfe7f5bb9f2ac36c0d700c4081a934df2cdcb3e43e8cd0eb6f6"
+  },
+  "analytical_results": {
+    "total_fluorine_mg_kg": "12.40",
+    "max_single_non_poly_pfas_ppb": "3.80",
+    "sum_non_poly_pfas_ppb": "7.40",
+    "pb_mg_kg": "6.20",
+    "cd_mg_kg": "1.10",
+    "hg_mg_kg": "0.20",
+    "cr6_mg_kg": "11.00",
+    "tof_or_targeted_done": true
+  },
+  "tested_sample_bom": [
+    {
+      "layer_id": "L1_SUBSTRATE",
+      "role": "substrate",
+      "supplier_name": "NordPaper Kraft GmbH",
+      "material_code": "NP-KRAFT-280GSM",
+      "cas_or_mixture_id": "CAS-65996-61-4",
+      "lot_number": "NP2026-1104",
+      "sds_sha256": "9508096a21642d7942bc4c0d4e8767522cf0a5cf6f6b449015df9b66e15632e6"
+    },
+    {
+      "layer_id": "L2_BARRIER_COATING",
+      "role": "barrier_coating",
+      "supplier_name": "BioShield Dispersions S.r.l.",
+      "material_code": "BS-PFASFREE-AQUA9",
+      "cas_or_mixture_id": "MIX-EU-99104",
+      "lot_number": "BS26-884A",
+      "sds_sha256": "12b1069d1f7aaa4d02b4b359a726bfb11c2d37d10400d6909055e4e268b7e7ab"
+    },
+    {
+      "layer_id": "L3_FOOD_INK",
+      "role": "ink",
+      "supplier_name": "RheinFlexo Food Inks AG",
+      "material_code": "RF-LOWMIG-BLK02",
+      "cas_or_mixture_id": "MIX-EU-44210",
+      "lot_number": "RF26-302",
+      "sds_sha256": "e9a7f424d75f964f23c38dc3c4913f5d2a2fbaa072f72f3220c01f1a84bca9d8"
+    },
+    {
+      "layer_id": "L4_ADHESIVE",
+      "role": "adhesive",
+      "supplier_name": "AlpenBond Packaging GmbH",
+      "material_code": "AB-HOTMELT-FC10",
+      "cas_or_mixture_id": "MIX-EU-77801",
+      "lot_number": "AB26-511",
+      "sds_sha256": "5b35affd76983f9d660e3c96bc9269282729630969b64df569277dce336cd248"
+    }
+  ],
+  "shipped_lot_bom": [
+    {
+      "layer_id": "L1_SUBSTRATE",
+      "role": "substrate",
+      "supplier_name": "NordPaper Kraft GmbH",
+      "material_code": "NP-KRAFT-280GSM",
+      "cas_or_mixture_id": "CAS-65996-61-4",
+      "lot_number": "NP2026-1104",
+      "sds_sha256": "9508096a21642d7942bc4c0d4e8767522cf0a5cf6f6b449015df9b66e15632e6"
+    },
+    {
+      "layer_id": "L2_BARRIER_COATING",
+      "role": "barrier_coating",
+      "supplier_name": "BioShield Dispersions S.r.l.",
+      "material_code": "BS-PFASFREE-AQUA9",
+      "cas_or_mixture_id": "MIX-EU-99104",
+      "lot_number": "BS26-884A",
+      "sds_sha256": "12b1069d1f7aaa4d02b4b359a726bfb11c2d37d10400d6909055e4e268b7e7ab"
+    },
+    {
+      "layer_id": "L3_FOOD_INK",
+      "role": "ink",
+      "supplier_name": "RheinFlexo Food Inks AG",
+      "material_code": "RF-LOWMIG-BLK02",
+      "cas_or_mixture_id": "MIX-EU-44210",
+      "lot_number": "RF26-302",
+      "sds_sha256": "e9a7f424d75f964f23c38dc3c4913f5d2a2fbaa072f72f3220c01f1a84bca9d8"
+    },
+    {
+      "layer_id": "L4_ADHESIVE",
+      "role": "adhesive",
+      "supplier_name": "AlpenBond Packaging GmbH",
+      "material_code": "AB-HOTMELT-FC10",
+      "cas_or_mixture_id": "MIX-EU-77801",
+      "lot_number": "AB26-511",
+      "sds_sha256": "5b35affd76983f9d660e3c96bc9269282729630969b64df569277dce336cd248"
+    }
+  ],
+  "void_space_art24": {
+    "outer_inner_l_mm": "240",
+    "outer_inner_w_mm": "180",
+    "outer_inner_h_mm": "90",
+    "product_l_mm": "210",
+    "product_w_mm": "155",
+    "product_h_mm": "78",
+    "units_per_pack": "1",
+    "filler_volume_cm3": "250.00"
+  },
+  "eu_doc_annex_viii": {
+    "doc_number": "DOC-PPWR-2026-0842",
+    "manufacturer_name_and_address": "AlpenPack Converting GmbH, Industriestr. 14, 80339 Munich, Germany (EORI DE48291047281)",
+    "sole_responsibility_statement": "This EU Declaration of Conformity is issued under the sole responsibility of the manufacturer.",
+    "packaging_identification": "SKU EU-FCM-BOX-240X180 \u00b7 Grease-resistant folding bakery & takeaway carton (Lot LOT-DE-2026-W49-08)",
+    "object_of_declaration": "Single-use food-contact fiberboard carton with aqueous PFAS-free barrier dispersion",
+    "applicable_eu_legislation": "Regulation (EU) 2025/40 (PPWR) Articles 5, 24, 38-39; Regulation (EC) No 1935/2004",
+    "harmonised_standards_or_methods": "EN 17892 (targeted LC-MS/MS PFAS), CIC Total Fluorine, EN 13428, ISO/IEC 17025",
+    "signatory_identity": "Dr. Lukas Weber, Head of Quality & Regulatory Affairs, Munich, 2026-12-05",
+    "conformity_assessment_reference": "Annex VII Module A Internal Production Control + DAkkS Lab Report D-PL-14210-01-00 / DAKKS-LIMS-2026-44192"
+  }
+}

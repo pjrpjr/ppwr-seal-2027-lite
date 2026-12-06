@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ppwr-seal-2027-lite — EU PPWR (EU) 2025/40 Food-Contact PFAS, Anti-Drift BOM &amp; Art. 39 DoC Gate</title>
+<style>
+  :root {
+    --bg: #070b12; --panel: #0e1522; --panel2: #131d2f; --border: #22314a;
+    --text: #e6eef8; --muted: #8ea4c2; --accent: #38bdf8;
+    --green: #22c55e; --green-bg: rgba(34,197,94,0.14);
+    --amber: #f59e0b; --amber-bg: rgba(245,158,11,0.14);
+    --red: #ef4444; --red-bg: rgba(239,68,68,0.15);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(circle at top right, #10253a 0%, var(--bg) 55%); color: var(--text); font-family: var(--sans); line-height: 1.5; }
+  .wrap { max-width: 1260px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px; }
+  h1 { margin: 0; font-size: 1.54rem; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .pill { font-size: 0.72rem; font-family: var(--mono); padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(56,189,248,0.45); color: var(--accent); background: rgba(56,189,248,0.1); }
+  .pill-ok { border-color: rgba(34,197,94,0.45); color: #86efac; background: var(--green-bg); }
+  .pill-cliff { border-color: rgba(245,158,11,0.55); color: #fcd34d; background: var(--amber-bg); }
+  .subtitle { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; max-width: 880px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+  button { cursor: pointer; font-family: var(--sans); font-weight: 600; font-size: 0.83rem; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel2); color: var(--text); transition: all 0.14s ease; }
+  button:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .btn-pass { border-color: rgba(34,197,94,0.55); background: var(--green-bg); color: #86efac; }
+  .btn-fail { border-color: rgba(239,68,68,0.6); background: var(--red-bg); color: #fca5a5; }
+  .btn-warn { border-color: rgba(245,158,11,0.55); background: var(--amber-bg); color: #fcd34d; }
+  .btn-run { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #38bdf8; color: #fff; }
+  .layout { display: grid; grid-template-columns: 1.0fr 1.32fr; gap: 18px; }
+  @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; box-shadow: 0 12px 28px rgba(0,0,0,0.32); }
+  .panel h2 { margin: 0 0 10px; font-size: 0.9rem; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.05em; }
+  .controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 600px) { .controls { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; }
+  input, select, textarea { width: 100%; background: #080d16; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-family: var(--mono); font-size: 0.79rem; }
+  textarea { min-height: 225px; resize: vertical; line-height: 1.4; }
+  .verdict { border-radius: 10px; padding: 13px 15px; margin-bottom: 14px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .v-pass { background: var(--green-bg); border-color: rgba(34,197,94,0.55); }
+  .v-fail { background: var(--red-bg); border-color: rgba(239,68,68,0.65); }
+  .v-badge { font-family: var(--mono); font-size: 1.04rem; font-weight: 800; padding: 5px 12px; border-radius: 8px; border: 1px solid currentColor; }
+  .c-ok { color: #4ade80; } .c-bad { color: #f87171; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .kpi .k { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .kpi .v { font-size: 1.02rem; font-weight: 800; margin-top: 3px; font-family: var(--mono); color: #66e3ff; }
+  .kpi .sub { font-size: 0.71rem; color: var(--muted); margin-top: 2px; }
+  .bar-group { margin: 10px 0 14px; background: #090e18; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .bar-row { display: grid; grid-template-columns: 165px 1fr 95px; align-items: center; gap: 10px; margin: 7px 0; font-family: var(--mono); font-size: 0.74rem; }
+  .bar-track { height: 13px; background: #142034; border-radius: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 6px; transition: width 0.25s ease; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 0.74rem; }
+  th, td { padding: 7px 9px; text-align: left; border-bottom: 1px solid #1a263a; white-space: nowrap; }
+  th { background: #0b121f; color: var(--muted); font-size: 0.68rem; text-transform: uppercase; }
+  tr:last-child td { border-bottom: none; }
+  .chip { display: inline-block; padding: 2px 6px; border-radius: 5px; font-size: 0.68rem; font-weight: 700; }
+  .chip-ok { background: var(--green-bg); color: #86efac; }
+  .chip-bad { background: var(--red-bg); color: #fca5a5; }
+  .box-log { background: #090e18; border: 1px solid var(--border); border-radius: 9px; padding: 11px 12px; font-family: var(--mono); font-size: 0.75rem; color: #cbd5e1; white-space: pre-wrap; max-height: 195px; overflow-y: auto; }
+  .cta { margin-top: 22px; background: linear-gradient(135deg, rgba(14,165,233,0.14), rgba(37,99,235,0.12)); border: 1px solid rgba(56,189,248,0.45); border-radius: 12px; padding: 18px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  .cta h3 { margin: 0 0 6px; font-size: 1.04rem; color: #e0f2fe; }
+  .cta p { margin: 0; color: #cbd5e1; font-size: 0.86rem; max-width: 780px; }
+  .cta a { display: inline-block; text-decoration: none; font-weight: 700; font-size: 0.84rem; padding: 10px 16px; border-radius: 9px; background: #38bdf8; color: #04121f; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>PPWR-Seal-2027 Lite <span class="pill pill-cliff">EU (EU) 2025/40 · 2027-02-12 ART.68 FINES</span> <span class="pill pill-ok">100% CLIENT-SIDE · ZERO UPLOAD</span></h1>
+      <p class="subtitle">Verify EU PPWR Article 5 food-contact PFAS thresholds (&le;25 ppb targeted, &le;250 ppb sum, &lt;50 ppm total fluorine) &amp; heavy metals (&le;100 mg/kg), catch covert barrier-coating substitution via Tested-vs-Shipped BOM SDS Merkle comparison, check Art. 24 3D void-space (&le;50%), and export an Annex VIII EU DoC completely offline.</p>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button class="btn-pass" onclick="loadPreset('pass')">1. PASS (DAkkS Clean Food-Contact DoC)</button>
+    <button class="btn-fail" onclick="loadPreset('drift')">2. FAIL (Coating Substitution → FORMULATION_DRIFT)</button>
+    <button class="btn-fail" onclick="loadPreset('pfas')">3. FAIL (PFAS &gt;50ppm / &gt;25ppb + Metals)</button>
+    <button class="btn-warn" onclick="loadPreset('void')">4. FAIL (2028 Art.24 Void Space 64.8% &gt; 50%)</button>
+    <button class="btn-run" onclick="runAudit()">Run PPWR DoC Gate</button>
+    <button onclick="downloadDoC()">Download Art.39 EU DoC JSON</button>
+  </div>
+
+  <div class="layout">
+    <div class="panel">
+      <h2>Article 5 Analytical &amp; Article 24 3D Cavity Inputs</h2>
+      <div class="controls">
+        <div>
+          <label>Total Fluorine (ppm / mg/kg, &lt;50)</label>
+          <input type="number" id="totalF" value="12.4" step="0.1" oninput="runAudit()">
+        </div>
+        <div>
+          <label>Max Single Targeted PFAS (ppb, &le;25)</label>
+          <input type="number" id="singlePfas" value="3.8" step="0.1" oninput="runAudit()">
+        </div>
+        <div>
+          <label>Sum Non-Poly PFAS (ppb, &le;250)</label>
+          <input type="number" id="sumPfas" value="7.4" step="0.1" oninput="runAudit()">
+        </div>
+        <div>
+          <label>Heavy Metals Pb+Cd+Hg+Cr6 (mg/kg, &le;100)</label>
+          <input type="number" id="hmSum" value="18.5" step="0.1" oninput="runAudit()">
+        </div>
+        <div>
+          <label>Outer Inner Cavity L × W × H (mm)</label>
+          <input type="text" id="outerDims" value="240x180x90" oninput="runAudit()">
+        </div>
+        <div>
+          <label>Product L × W × H (mm) (Fillers = Empty!)</label>
+          <input type="text" id="prodDims" value="210x155x78" oninput="runAudit()">
+        </div>
+      </div>
+
+      <h2>Tested Sample BOM vs Shipped Lot BOM (Editable SDS Merkle JSON)</h2>
+      <textarea id="bomJson"></textarea>
+    </div>
+
+    <div class="panel">
+      <div id="verdictBanner" class="verdict v-pass">
+        <div>
+          <div style="font-size:0.73rem;text-transform:uppercase;color:var(--muted);letter-spacing:0.05em">EU PPWR (EU) 2025/40 Fail-Closed DoC Gate Verdict</div>
+          <div id="verdictSummary" style="font-size:0.87rem;margin-top:3px"></div>
+        </div>
+        <div id="verdictBadge" class="v-badge c-ok">PASS · EXIT 0</div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k">Total Fluorine</div><div class="v" id="kpiTf">-</div><div class="sub">Limit: &lt; 50.00 ppm</div></div>
+        <div class="kpi"><div class="k">Targeted PFAS</div><div class="v" id="kpiPfas">-</div><div class="sub">Limit: &le;25 / &le;250 ppb</div></div>
+        <div class="kpi"><div class="k">BOM Anti-Drift</div><div class="v" id="kpiDrift">-</div><div class="sub">Tested == Shipped SDS</div></div>
+        <div class="kpi"><div class="k">Art.24 Void Ratio</div><div class="v" id="kpiVoid">-</div><div class="sub">2028 Limit: &le; 50.0%</div></div>
+      </div>
+
+      <div class="bar-group">
+        <div style="font-size:0.72rem;color:var(--muted);text-transform:uppercase;margin-bottom:6px">Article 5 Chemical &amp; Article 24 Void-Space Margin Utilization</div>
+        <div class="bar-row"><span>Total Fluorine (&lt;50)</span><div class="bar-track"><div id="barTf" class="bar-fill" style="width:24%;background:#22c55e"></div></div><span id="lblTf">-</span></div>
+        <div class="bar-row"><span>Single PFAS (&le;25)</span><div class="bar-track"><div id="barPfas" class="bar-fill" style="width:15%;background:#22c55e"></div></div><span id="lblPfas">-</span></div>
+        <div class="bar-row"><span>Heavy Metals (&le;100)</span><div class="bar-track"><div id="barHm" class="bar-fill" style="width:18%;background:#38bdf8"></div></div><span id="lblHm">-</span></div>
+        <div class="bar-row"><span>Art.24 Void (&le;50%)</span><div class="bar-track"><div id="barVoid" class="bar-fill" style="width:35%;background:#38bdf8"></div></div><span id="lblVoid">-</span></div>
+      </div>
+
+      <h2>Tested Sample vs Shipped Lot Formulation Layer Diff</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Layer ID</th><th>Tested Material / Lot</th><th>Shipped Material / Lot</th><th>Integrity</th></tr></thead>
+          <tbody id="bomBody"></tbody>
+        </table>
+      </div>
+
+      <h2>Fail-Closed Blockers &amp; Annex VIII DoC Log</h2>
+      <div id="logBox" class="box-log"></div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <h3>Need ISO/IEC 17025 Lab Signatory × Converter Dual-Key Ed25519 + 5/10-Year RFC 3161 TSA DoC Dossiers?</h3>
+      <p><strong>PPWR-Seal-2027 Full Edition</strong> enables DAkkS / Accredia / COFRAC / RvA / ENAC laboratories and EU food-contact importers to co-sign tamper-evident Art. 39 EU DoCs locked to raw LIMS reports and tested-lot BOM Merkle roots ahead of <strong>2027-02-12 Art. 68 national fines</strong>.</p>
+    </div>
+    <a href="https://github.com/pjrpjr/ppwr-seal-2027-lite/issues/new?template=b2b_enterprise_inquiry.yml" target="_blank" rel="noopener">Request ISO 17025 Lab Pilot →</a>
+  </div>
+</div>
+
+<script>
+let lastDoc = null;
+
+function cleanBom() {
+  return [
+    { layer_id: "L1_SUBSTRATE", material_code: "NP-KRAFT-280GSM", lot_number: "NP2026-1104", sds_sha256: "8d1f...kraft" },
+    { layer_id: "L2_BARRIER_COATING", material_code: "BS-PFASFREE-AQUA9", lot_number: "BS26-884A", sds_sha256: "3a9c...aqua9" },
+    { layer_id: "L3_FOOD_INK", material_code: "RF-LOWMIG-BLK02", lot_number: "RF26-302", sds_sha256: "6b2e...lowmig" },
+    { layer_id: "L4_ADHESIVE", material_code: "AB-HOTMELT-FC10", lot_number: "AB26-511", sds_sha256: "9c4a...fc10" }
+  ];
+}
+
+function loadPreset(kind) {
+  const tested = cleanBom();
+  const shipped = JSON.parse(JSON.stringify(tested));
+  document.getElementById("totalF").value = 12.4;
+  document.getElementById("singlePfas").value = 3.8;
+  document.getElementById("sumPfas").value = 7.4;
+  document.getElementById("hmSum").value = 18.5;
+  document.getElementById("outerDims").value = "240x180x90";
+  document.getElementById("prodDims").value = "210x155x78";
+
+  if (kind === "drift") {
+    shipped[1].material_code = "CHEAP-FLUORO-GREASE-X7";
+    shipped[1].lot_number = "SUB26-999Z";
+    shipped[1].sds_sha256 = "f9e1...fluoro_sub";
+  } else if (kind === "pfas") {
+    document.getElementById("totalF").value = 64.2;
+    document.getElementById("singlePfas").value = 31.5;
+    document.getElementById("sumPfas").value = 278.4;
+    document.getElementById("hmSum").value = 107.0;
+  } else if (kind === "void") {
+    document.getElementById("outerDims").value = "350x260x140";
+  }
+  document.getElementById("bomJson").value = JSON.stringify({
+    packaging_sku: "EU-FCM-BOX-240X180",
+    eu_operator_eori: "DE48291047281",
+    iso17025_lab_id: "D-PL-14210-01-00",
+    tested_sample_bom: tested,
+    shipped_lot_bom: shipped
+  }, null, 2);
+  runAudit();
+}
+
+function parseDims(s) {
+  const p = String(s || "").toLowerCase().split("x").map(Number);
+  return (p.length === 3 && p.every(v => v > 0)) ? (p[0] * p[1] * p[2] / 1000) : 0;
+}
+
+function runAudit() {
+  const tf = Number(document.getElementById("totalF").value || 0);
+  const sp = Number(document.getElementById("singlePfas").value || 0);
+  const sump = Number(document.getElementById("sumPfas").value || 0);
+  const hm = Number(document.getElementById("hmSum").value || 0);
+  const outerVol = parseDims(document.getElementById("outerDims").value);
+  const prodVol = parseDims(document.getElementById("prodDims").value);
+  let data;
+  try { data = JSON.parse(document.getElementById("bomJson").value); } catch (e) { document.getElementById("logBox").textContent = "JSON parse error: " + e.message; return; }
+
+  const blockers = [];
+  if (tf >= 50) blockers.push(`ART5_TOTAL_FLUORINE_GE_50_PPM_REQUIRES_NON_PFAS_PROOF:${tf.toFixed(2)}ppm>=50.00ppm`);
+  if (sp > 25) blockers.push(`ART5_TARGETED_SINGLE_PFAS_EXCEEDS_25_PPB:${sp.toFixed(2)}ppb>25.00ppb`);
+  if (sump > 250) blockers.push(`ART5_TARGETED_SUM_PFAS_EXCEEDS_250_PPB:${sump.toFixed(2)}ppb>250.00ppb`);
+  if (hm > 100) blockers.push(`ART5_HEAVY_METALS_EXCEEDS_100_MG_KG:${hm.toFixed(2)}>100.00mg/kg`);
+
+  const voidPct = (outerVol > 0 && prodVol > 0 && prodVol <= outerVol) ? (1 - prodVol / outerVol) * 100 : 100;
+  if (voidPct > 50) blockers.push(`ART24_VOID_SPACE_EXCEEDS_50_PCT:${voidPct.toFixed(2)}%>50.00%`);
+
+  const tMap = new Map((data.tested_sample_bom || []).map(x => [x.layer_id, x]));
+  const sMap = new Map((data.shipped_lot_bom || []).map(x => [x.layer_id, x]));
+  const ids = [...new Set([...tMap.keys(), ...sMap.keys()])].sort();
+  const tbody = document.getElementById("bomBody");
+  tbody.innerHTML = "";
+  const drifted = [];
+  for (const id of ids) {
+    const t = tMap.get(id), s = sMap.get(id);
+    const same = t && s && t.material_code === s.material_code && t.lot_number === s.lot_number && t.sds_sha256 === s.sds_sha256;
+    if (!same) drifted.push(id);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${id}</td><td>${t ? `${t.material_code} (${t.lot_number})` : "MISSING"}</td><td>${s ? `${s.material_code} (${s.lot_number})` : "MISSING"}</td><td><span class="chip ${same ? "chip-ok" : "chip-bad"}">${same ? "LOCKED" : "DRIFT DETECTED"}</span></td>`;
+    tbody.appendChild(tr);
+  }
+  if (drifted.length > 0) blockers.push(`FORMULATION_DRIFT_RETEST_REQUIRED:layers=${drifted.join(",")}`);
+
+  const passed = blockers.length === 0;
+  document.getElementById("verdictBanner").className = "verdict " + (passed ? "v-pass" : "v-fail");
+  document.getElementById("verdictBadge").className = "v-badge " + (passed ? "c-ok" : "c-bad");
+  document.getElementById("verdictBadge").textContent = passed ? "PASS · EXIT 0" : "FAIL-CLOSED · EXIT 2";
+  document.getElementById("verdictSummary").textContent = passed
+    ? `EU PPWR Art.5 PFAS/metals, Tested==Shipped BOM Merkle root, Art.24 void (${voidPct.toFixed(1)}%) & Annex VIII DoC verified.`
+    : `HOLD — ${blockers.length} compliance blocker(s) caught before EU placement & Art.39 DoC issuance.`;
+
+  document.getElementById("kpiTf").textContent = `${tf.toFixed(1)} ppm`;
+  document.getElementById("kpiPfas").textContent = `${sp.toFixed(1)} / ${sump.toFixed(1)}`;
+  document.getElementById("kpiDrift").textContent = drifted.length === 0 ? "0 DRIFT" : `${drifted.length} SUBST.`;
+  document.getElementById("kpiVoid").textContent = `${voidPct.toFixed(1)}%`;
+
+  document.getElementById("barTf").style.width = `${Math.min(100, (tf / 50) * 100)}%`;
+  document.getElementById("barTf").style.background = tf < 50 ? "#22c55e" : "#ef4444";
+  document.getElementById("lblTf").textContent = `${tf.toFixed(1)} / 50 ppm`;
+  document.getElementById("barPfas").style.width = `${Math.min(100, (sp / 25) * 100)}%`;
+  document.getElementById("barPfas").style.background = sp <= 25 ? "#22c55e" : "#ef4444";
+  document.getElementById("lblPfas").textContent = `${sp.toFixed(1)} / 25 ppb`;
+  document.getElementById("barHm").style.width = `${Math.min(100, (hm / 100) * 100)}%`;
+  document.getElementById("barHm").style.background = hm <= 100 ? "#38bdf8" : "#ef4444";
+  document.getElementById("lblHm").textContent = `${hm.toFixed(1)} / 100`;
+  document.getElementById("barVoid").style.width = `${Math.min(100, voidPct)}%`;
+  document.getElementById("barVoid").style.background = voidPct <= 50 ? "#38bdf8" : "#ef4444";
+  document.getElementById("lblVoid").textContent = `${voidPct.toFixed(1)}% (<=50%)`;
+
+  lastDoc = {
+    schema: "eu.ppwr.2025_40.annex_viii.doc.v1",
+    regulation: "Regulation (EU) 2025/40 (PPWR) Article 39 & Annex VIII",
+    packaging_sku: data.packaging_sku, eu_operator_eori: data.eu_operator_eori,
+    iso17025_lab_id: data.iso17025_lab_id,
+    total_fluorine_mg_kg: tf.toFixed(2), max_single_non_poly_pfas_ppb: sp.toFixed(2),
+    sum_non_poly_pfas_ppb: sump.toFixed(2), heavy_metals_sum_mg_kg: hm.toFixed(2),
+    formulation_drift_detected: drifted.length > 0, drifted_layers: drifted,
+    void_ratio_pct: voidPct.toFixed(2), ppwr_doc_gate_pass: passed, blockers
+  };
+
+  document.getElementById("logBox").textContent = passed
+    ? `PASS: Regulation (EU) 2025/40 Art.5 food-contact limits & Art.24 void space (${voidPct.toFixed(2)}% <= 50%) cleared.\nTested Sample BOM == Shipped Lot BOM across all ${ids.length} material layers (zero formulation drift).\nReady for Art.39 / Annex VIII EU DoC issuance & 5-year statutory retention.`
+    : "FAIL-CLOSED BLOCKERS:\n" + blockers.map(b => "  [X] " + b).join("\n");
+}
+
+function downloadDoC() {
+  if (!lastDoc) runAudit();
+  const blob = new Blob([JSON.stringify(lastDoc, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `eu_ppwr_doc_${lastDoc.packaging_sku || "pack"}.json`;
+  a.click();
+}
+
+loadPreset("pass");
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+name: B2B Enterprise Inquiry — ISO 17025 Lab White-Label & Bilateral DoC Vault
+description: Request ISO 17025 Lab Signatory × Converter/Importer dual-key Ed25519 + 5/10-Year RFC 3161 TSA PPWR DoC dossiers ahead of the 2027-02-12 Art. 68 EU fines cliff
+title: "[Enterprise B2B]: "
+labels: ["enterprise-inquiry", "b2b"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### PPWR-Seal-2027 Full Edition (ISO/IEC 17025 Lab × Converter Anti-Drift DoC Vault)
+        Built for **European independent ISO/IEC 17025 food-contact testing laboratories (DAkkS / Accredia / COFRAC / RvA / ENAC)**, **packaging converters**, and **EU supermarket private-label / food importers** ahead of **2027-02-12 Art. 68 national fines**.
+  - type: dropdown
+    id: buyer_role
+    attributes:
+      label: Organization Type
+      options:
+        - ISO/IEC 17025 Accredited Food-Contact Testing Lab (DAkkS / Accredia / COFRAC / RvA / ENAC)
+        - Packaging Converter (Fiberboard / Flexible / Molded Fiber / Foodservice)
+        - EU Supermarket / Private-Label Food Importer QA Team
+        - EU Packaging Compliance Consultant / Authorized Representative
+    validations:
+      required: true
+  - type: input
+    id: sku_volume
+    attributes:
+      label: Annual Food-Contact Packaging SKUs / LIMS Reports in Scope
+      placeholder: "e.g., 150 annual food-contact PFAS LIMS reports across DE/IT/FR converters"
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope_items
+    attributes:
+      label: Target PPWR Compliance Capabilities
+      options:
+        - label: Art. 5 Food-Contact PFAS (<=25 ppb / <=250 ppb / <50 ppm TF) & Heavy Metals
+        - label: Tested-vs-Shipped Formulation BOM SDS Merkle Anti-Substitution Gate
+        - label: Art. 39 / Annex VIII EU Declaration of Conformity + 5/10-Year RFC 3161 TSA Vault
+        - label: 2028-02-12 Art. 24 3D Void-Space <= 50% Pre-Compliance
+  - type: dropdown
+    id: engagement_tier
+    attributes:
+      label: Preferred Engagement Model
+      options:
+        - ISO 17025 Lab Annual White-Label Workbench (€6,000-€14,000/yr unlimited DoCs)
+        - EU Importer / Retail QA Incoming Lot Anti-Drift Gate (€4,800-€12,000/yr)
+        - Free Pilot Test on 1 Sanitized LIMS Report & Packaging BOM
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Accreditation Body, LIMS Export Format & Target 2027-02-12 Rollout
+      description: Share your EA accreditation body (DAkkS/Accredia/COFRAC/etc.) and LIMS export format. Do NOT upload confidential customer SDS files here.
+    validations:
+      required: true
